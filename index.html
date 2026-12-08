@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OLASI</title>
+<meta name="theme-color" content="#0b4d2d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OLASI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(160deg,#062b1a,#0b4d2d 55%,#11804a);color:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:140px;height:140px;border-radius:32px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  a.btn{display:inline-block;background:#fff;color:#0b4d2d;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:14px;font-size:19px}
+  .kutu{max-width:420px;background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:15px;text-align:left}
+  .kutu b{color:#ffe066}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="OLASI logosu">
+<h1 style="margin:0;font-size:30px;letter-spacing:1px">OLASI</h1>
+<a class="btn" id="ac" href="https://claude.ai/artifact/LXCr611BKAmW2TPrGT8dCL">OLASI'yı aç</a>
+<div class="kutu" id="kur">
+  <b>Ana ekrana logoyla eklemek için (bir kez):</b><br>
+  <span id="ios">iPhone: Safari'de alttaki paylaş düğmesine basın, <b>Ana Ekrana Ekle</b>'yi seçin.</span>
+  <span id="and">Android: Chrome'da sağ üstteki ⋮ menüsünden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'yi seçin.</span>
+  <button id="yukle" hidden style="margin-top:10px;width:100%;padding:12px;border:0;border-radius:10px;font-size:16px;font-weight:700;background:#ffe066;color:#3a2a00">Ana ekrana ekle</button>
+</div>
+<script>
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  document.getElementById(ios ? 'and' : 'ios').hidden = true;
+  const tek = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  // Ana ekrandaki logodan açılınca doğrudan programa geç
+  if (tek) { document.getElementById('kur').hidden = true; location.replace(document.getElementById('ac').href); }
+  let ist = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ist = e; document.getElementById('yukle').hidden = false; });
+  document.getElementById('yukle').onclick = async () => { if (!ist) return; ist.prompt(); await ist.userChoice; ist = null; document.getElementById('yukle').hidden = true; };
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

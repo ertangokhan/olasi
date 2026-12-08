@@ -1,0 +1,16 @@
+{
+  "name": "OLASI",
+  "short_name": "OLASI",
+  "description": "Futbol, basketbol, at yarışı ve şans oyunları için olasılık programı",
+  "lang": "tr",
+  "start_url": "./?kaynak=ana-ekran",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b4d2d",
+  "theme_color": "#0b4d2d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
